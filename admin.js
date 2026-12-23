@@ -208,7 +208,7 @@
       renderLog();
       toast(b.name + ' 송출을 중간에 멈췄습니다.');
     });
-    toast(b.name + ' 송출 중…');
+    toast(b.name + ' 송출\u00A0중…');
     P.play(b, S.center(), { force: true }).then(function (r) {
       if (cut) return;                        // 중간에 끊긴 것은 «실패» 가 아니다
       NB.Playback.end(key);

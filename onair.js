@@ -118,7 +118,7 @@
   P.onState = function (cur) {
     if (cur) {
       $('liveBar').classList.remove('hide');
-      $('liveName').textContent = cur.name + ' 송출 중';
+      $('liveName').textContent = cur.name + ' 송출\u00A0중';
       $('statusTag').textContent = '송출 중';
       $('statusTag').className = 'tag cta';
     } else {
