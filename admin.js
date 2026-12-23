@@ -51,7 +51,7 @@
       // 이미 만들어진 방송은 각자 화자를 들고 있으므로 여기서 바뀌지 않는다 (목록은 그대로 다시 그린다)
       renderDefaults(); renderList(); if (editing) edPicker.paint();
       var sp = NB.speakerById(id);
-      toast('센터 기본 목소리를 «' + (sp ? sp.name : id) + '»(으)로 저장했습니다. 앞으로 만드는 새 방송에 적용됩니다.');
+      toast('센터 기본 목소리로 ' + (sp ? sp.name : id) + ' 목소리를 저장했습니다. 앞으로 만드는 새 방송에 적용됩니다.');
     }
   });
   // 방송 편집 화면: 방송마다 자기 화자를 들고 있다 (항상 4장 중 한 장이 선택 상태)
@@ -114,7 +114,7 @@
   function renderList() {
     var box = $('list'), items = S.listFor(S.state.activeCenterId);
     if (!items.length) {
-      box.innerHTML = '<div class="empty">등록된 방송이 없습니다.<br>오른쪽 위 «+ 새 방송»으로 시작하세요.</div>';
+      box.innerHTML = '<div class="empty">등록된 방송이 없습니다.<br>오른쪽 위 새 방송 버튼을 눌러 시작하세요.</div>';
       return;
     }
     box.innerHTML = items.map(function (b) {
@@ -206,9 +206,9 @@
       P.stop();
       L.setStatus(ts, '즉시 송출 · 중간 중단');
       renderLog();
-      toast('«' + b.name + '» 송출을 중간에 멈췄습니다.');
+      toast(b.name + ' 송출을 중간에 멈췄습니다.');
     });
-    toast('«' + b.name + '» 송출 중…');
+    toast(b.name + ' 송출 중…');
     P.play(b, S.center(), { force: true }).then(function (r) {
       if (cut) return;                        // 중간에 끊긴 것은 «실패» 가 아니다
       NB.Playback.end(key);
@@ -302,9 +302,9 @@
     var b = S.get(card.dataset.id); if (!b) return;
     var act = btn.dataset.act;
     if (act === 'more') { if (expanded[b.id]) delete expanded[b.id]; else expanded[b.id] = 1; applyClamp(); return; }
-    if (act === 'toggle') { b.enabled = !b.enabled; S.upsert(b); renderList(); toast(b.name + ' — ' + (b.enabled ? '켰습니다' : '껐습니다')); }
+    if (act === 'toggle') { b.enabled = !b.enabled; S.upsert(b); renderList(); toast(b.name + ' 방송을 ' + (b.enabled ? '켰습니다.' : '껐습니다.')); }
     else if (act === 'edit') openEditor(b);
-    else if (act === 'del') { if (confirm('«' + b.name + '» 방송을 삭제할까요?')) { S.remove(b.id); renderList(); toast('삭제했습니다.'); } }
+    else if (act === 'del') { if (confirm(b.name + ' 방송을 삭제할까요?')) { S.remove(b.id); renderList(); toast('삭제했습니다.'); } }
     else if (act === 'now') playNow(b);
     else if (act === 'preview') {
       var pkey = 'preview:' + b.id;
@@ -356,7 +356,7 @@
       cut = true; P.stop();
       $('edPrevHint').textContent = ED_HINT;
     });
-    $('edPrevHint').textContent = '지금 «' + (sp ? sp.name : '') + '» 목소리로 읽는 중입니다.';
+    $('edPrevHint').textContent = '지금 ' + (sp ? sp.name : '') + ' 목소리로 읽는 중입니다.';
     P.preview(txt, r.voice, r.rate, r.pitch).then(function (x) {
       if (cut) return;
       NB.Playback.end('edprev');

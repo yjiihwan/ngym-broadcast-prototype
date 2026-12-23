@@ -180,7 +180,7 @@
     base: '',
     mode: 'device',            // 'clova' | 'device'
     speakers: [],
-    note: '데모 음성 — 실서비스에선 서버에서 합성됩니다. 지금은 이 기기에 설치된 목소리로 읽습니다.',
+    note: '데모 음성입니다. 실서비스에선 서버에서 합성됩니다. 지금은 이 기기에 설치된 목소리로 읽습니다.',
     lastError: '',
     probed: false,
     onChange: null,
@@ -203,21 +203,21 @@
       this.init();
       this.probed = true;
       if (!this.base) {
-        this.setMode('device', '데모 음성 — 실서비스에선 서버에서 합성됩니다. 지금은 이 기기에 설치된 목소리로 읽습니다.');
+        this.setMode('device', '데모 음성입니다. 실서비스에선 서버에서 합성됩니다. 지금은 이 기기에 설치된 목소리로 읽습니다.');
         return Promise.resolve(this);
       }
       return NB_TTS.health()
         .then(function (j) {
           if (j && j.configured && j.speakers && j.speakers.length) {
             self.speakers = j.speakers;
-            self.setMode('clova', '고품질 안내 음성 — 음성 서버에서 받아 읽습니다.');
+            self.setMode('clova', '고품질 안내 음성을 음성 서버에서 받아 읽습니다.');
           } else {
-            self.setMode('device', '데모 음성 — 서버에 음성 열쇠가 아직 없어 이 기기 목소리로 읽습니다.');
+            self.setMode('device', '데모 음성입니다. 서버에 음성 열쇠가 아직 없어 이 기기 목소리로 읽습니다.');
           }
           return self;
         })
         .catch(function () {
-          self.setMode('device', '데모 음성 — 음성 서버에 연결하지 못해 이 기기 목소리로 읽습니다.');
+          self.setMode('device', '데모 음성입니다. 음성 서버에 연결하지 못해 이 기기 목소리로 읽습니다.');
           return self;
         });
     },
@@ -296,7 +296,7 @@
             gender: s.gender || 'other', age: s.age || '',
             recommended: !!s.recommended,
             desc: s.desc || '',
-            label: (s.gender === 'female' ? '여성' : s.gender === 'male' ? '남성' : '기타') + ' — ' + s.name + (s.desc ? ' · ' + s.desc : '')
+            label: s.name + ' (' + (s.gender === 'female' ? '여성' : s.gender === 'male' ? '남성' : '기타') + ')' + (s.desc ? ' · ' + s.desc : '')
           };
         });
       } else {
@@ -306,7 +306,7 @@
     },
     labelOf: function (name, gender, age) {
       var g = gender === 'female' ? '여성' : gender === 'male' ? '남성' : '기타';
-      return (age ? g + '·' + age : g) + ' — ' + name.split('(')[0].trim();
+      return name.split('(')[0].trim() + ' (' + (age ? g + '·' + age : g) + ')';
     },
     byUri: function (uri) {
       for (var i = 0; i < this.ko.length; i++) if (this.ko[i].uri === uri) return this.ko[i];
@@ -776,7 +776,7 @@
         if (!mine()) return { ok: false, why: 'stopped', stopped: true };
         self.busy = false;
         if (self.onState) self.onState(null);
-        var note = self.lastVoiceError || (Engine.mode !== 'clova' ? '데모 음성 — 실서비스에선 서버에서 합성됩니다.' : '');
+        var note = self.lastVoiceError || (Engine.mode !== 'clova' ? '데모 음성입니다. 실서비스에선 서버에서 합성됩니다.' : '');
         return { ok: true, chunks: chunks.length, demo: !!self.usedDemoAudio, note: note };
       });
     }

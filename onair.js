@@ -72,7 +72,7 @@
   function renderNext() {
     var n = nextUp();
     if (!n) {
-      $('nextLine').innerHTML = '<span class="t">—</span> 예약된 방송이 없습니다';
+      $('nextLine').innerHTML = '예약된 방송이 없습니다';
       $('prepLine').textContent = '';
       return;
     }
@@ -118,7 +118,7 @@
   P.onState = function (cur) {
     if (cur) {
       $('liveBar').classList.remove('hide');
-      $('liveName').textContent = '송출 중 — ' + cur.name;
+      $('liveName').textContent = cur.name + ' 송출 중';
       $('statusTag').textContent = '송출 중';
       $('statusTag').className = 'tag cta';
     } else {
@@ -235,7 +235,7 @@
     };
     S.upsert(b);
     paintAll();
-    alert('«' + NB.hhmm(t) + '» 에 시험 방송이 자동으로 나갑니다. 이 화면을 그대로 두고 기다려 주세요.');
+    alert(NB.hhmm(t) + '에 시험 방송이 자동으로 나갑니다. 이 화면을 그대로 두고 기다려 주세요.');
   });
 
   S.sub(paintAll);

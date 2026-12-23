@@ -69,7 +69,7 @@
       (opts.showDefaultHint
         ? '<p class="vp-state" data-testid="' + pre + '-state"></p>'
         : '') +
-      '<p class="vp-demo" data-testid="' + pre + '-demo" hidden>데모 음성 — 실서비스에선 서버에서 합성됩니다.</p>';
+      '<p class="vp-demo" data-testid="' + pre + '-demo" hidden>데모 음성입니다. 실서비스에선 서버에서 합성됩니다.</p>';
 
     var listEl = el.querySelector('.vs-list');
     var stateEl = el.querySelector('.vp-state');
@@ -109,7 +109,7 @@
         var cs = NB.speakerById(cur), ds = NB.speakerById(def);
         // 방송마다 화자를 따로 들고 있으므로, 센터 기본은 «참고값»으로만 알려준다.
         stateEl.innerHTML = (cur === def)
-          ? '이 방송은 <b>' + esc(cs ? cs.name : '') + '</b> 목소리로 나갑니다 — 지금 센터 기본 목소리와 같습니다.'
+          ? '이 방송은 <b>' + esc(cs ? cs.name : '') + '</b> 목소리로 나갑니다. 지금 센터 기본 목소리와 같습니다.'
           : '이 방송은 <b>' + esc(cs ? cs.name : '') + '</b> 목소리로 나갑니다. ' +
             '지금 센터 기본 목소리는 <b>' + esc(ds ? ds.name : '') + '</b> 입니다. ' +
             '<button type="button" class="linkbtn" data-act="inherit" data-testid="' + pre + '-inherit">센터 기본값으로 되돌리기</button>';
