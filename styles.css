@@ -324,7 +324,7 @@ input[type=range].inp::-moz-range-thumb{width:26px;height:26px;border:2px solid 
 .dl-ic svg{display:block}
 .dl-spec{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 12px;font-size:13.5px}
 .dl-spec dt{color:var(--text-muted);white-space:nowrap}
-.dl-spec dd{margin:0;color:var(--text);min-width:0}
+.dl-spec dd{margin:0;color:var(--text);min-width:0;text-wrap:balance}
 .dl-card .hintline{margin:0 0 14px;flex:1 1 auto}
 .dl-card .btn{width:100%}
 .dl-file{
